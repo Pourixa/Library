@@ -9,15 +9,35 @@ const ADD_CLS_BTN = document.querySelector(".add-book >form >.btn+.btn");
 const FORM = document.querySelector(".add-book >form");
 const ADD_BOOK = document.querySelector(".add-book");
 const SHOW_BOOK = document.querySelector(".show-book");
-function Book(author, title, nb, read) {
-  this.id = crypto.randomUUID();
-  this.author = author;
-  this.title = title;
-  this.nb = nb;
-  this.read = read;
-  this.bgColor = `rgb(${Math.random() * 255},${Math.random() * 255},${
-    Math.random() * 255
-  })`;
+class Book {
+  constructor(author, title, nb, read) {
+    this.id = crypto.randomUUID();
+    this.author = author;
+    this.title = title;
+    this.nb = nb;
+    this.read = read;
+    this.bgColor = `rgb(${Math.random() * 255},${Math.random() * 255},${
+      Math.random() * 255
+    })`;
+  }
+  makeBook() {
+    const BOOK = document.createElement("div");
+    BOOK.classList.add("book");
+    BOOK.setAttribute("data-id", this.id);
+    BOOK.style.backgroundColor = this.bgColor;
+
+    const TITLE = document.createElement("div");
+    TITLE.innerHTML = this.title;
+    TITLE.setAttribute("data-id", this.id);
+
+    BOOK.appendChild(TITLE);
+    BOOK.addEventListener("click", (e) => {
+      const ID = e.target.dataset.id;
+      setData(this.author, this.title, this.nb, this.read, ID);
+    });
+    this.bookNode = BOOK;
+    return BOOK;
+  }
 }
 
 function addBookToLibrary(book) {
@@ -56,24 +76,6 @@ function addBook(author, title, nb, read) {
   showBooksInLibrary();
 }
 
-Book.prototype.makeBook = function () {
-  const BOOK = document.createElement("div");
-  BOOK.classList.add("book");
-  BOOK.setAttribute("data-id", this.id);
-  BOOK.style.backgroundColor = this.bgColor;
-
-  const TITLE = document.createElement("div");
-  TITLE.innerHTML = this.title;
-  TITLE.setAttribute("data-id", this.id);
-
-  BOOK.appendChild(TITLE);
-  BOOK.addEventListener("click", (e) => {
-    const ID = e.target.dataset.id;
-    setData(this.author, this.title, this.nb, this.read, ID);
-  });
-  this.bookNode = BOOK;
-  return BOOK;
-};
 function removeBook(id) {
   book = findBook(id);
   LIBRARY.splice(LIBRARY.indexOf(book), 1);

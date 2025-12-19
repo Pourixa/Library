@@ -36,6 +36,7 @@ body {
 .book {
   background-color: rgb(102, 102, 102);
   min-height: 9rem;
+  min-height: 9rem;
   min-width: 3rem;
   display: flex;
   flex-direction: column;
